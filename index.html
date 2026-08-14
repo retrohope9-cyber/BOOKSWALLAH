@@ -31,74 +31,31 @@
       --border: #2f3542;
     }
 
-    * { 
-      box-sizing: border-box; 
-      margin: 0; 
-      padding: 0; 
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-    }
-
-    body { 
-      background-color: var(--bg-dark); 
-      color: var(--text-main); 
-      min-height: 100vh; 
-      display: flex; 
-      flex-direction: column; 
-      -webkit-tap-highlight-color: transparent; 
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; -webkit-tap-highlight-color: transparent; }
     ::-webkit-scrollbar { display: none; }
 
     /* =========================================
        2. ANIMATIONS & TRANSITIONS
        ========================================= */
-    @keyframes fadeIn { 
-      from { opacity: 0; transform: translateY(15px); } 
-      to { opacity: 1; transform: translateY(0); } 
-    }
-    
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    @keyframes pulseOnline {
-      0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.4); }
-      70% { box-shadow: 0 0 0 6px rgba(46, 213, 115, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
-    }
-
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes modalPop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    @keyframes pulseOnline { 0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.4); } 70% { box-shadow: 0 0 0 6px rgba(46, 213, 115, 0); } 100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); } }
     .smooth-transition { transition: all 0.3s ease; }
 
     /* =========================================
        3. HEADER & NAVIGATION
        ========================================= */
     header { padding: 1.5rem 1.2rem 1rem; text-align: center; position: relative; }
-
-    .brand-title { 
-      font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; 
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); 
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.2rem; 
-    }
-
+    .brand-title { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.2rem; }
     .greeting { font-size: 0.85rem; color: var(--text-muted); }
     .greeting span { color: var(--neon-cyan); font-weight: 600; }
     .top-actions { position: absolute; top: 1.5rem; right: 1.2rem; display: flex; gap: 10px; }
     
-    .icon-btn { 
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); 
-      width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; 
-      align-items: center; cursor: pointer; font-size: 1.1rem; position: relative;
-      transition: all 0.3s ease;
-    }
+    .icon-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 1.1rem; position: relative; transition: all 0.3s ease; }
     .icon-btn:hover { transform: scale(1.1); box-shadow: 0 4px 10px rgba(0,210,255,0.2); }
     .icon-btn.portal { border-color: var(--neon-purple); color: var(--neon-purple); }
-    
-    /* Notification Badge */
-    .badge { 
-        position: absolute; top: -5px; right: -5px; background: var(--box-red); color: white; 
-        font-size: 0.6rem; font-weight: bold; padding: 2px 5px; border-radius: 10px; display: none; 
-    }
+    .badge { position: absolute; top: -5px; right: -5px; background: var(--box-red); color: white; font-size: 0.6rem; font-weight: bold; padding: 2px 5px; border-radius: 10px; display: none; }
 
     .container { padding: 0 1.2rem 2rem; flex: 1; max-width: 600px; margin: 0 auto; width: 100%; }
     .view-section { display: none; animation: fadeIn 0.4s ease forwards; }
@@ -107,11 +64,7 @@
     /* =========================================
        4. DASHBOARD BOXES
        ========================================= */
-    .dashboard-box { 
-      background: var(--bg-card); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.2rem; 
-      cursor: pointer; text-align: center; border: 1px solid var(--border);
-      transition: all 0.3s ease;
-    }
+    .dashboard-box { background: var(--bg-card); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.2rem; cursor: pointer; text-align: center; border: 1px solid var(--border); transition: all 0.3s ease; }
     .dashboard-box:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
     .dashboard-box:active { transform: scale(0.98); }
 
@@ -128,6 +81,7 @@
     .box-orange .box-title { color: var(--box-orange); }
 
     .broadcast-content { font-size: 0.9rem; line-height: 1.5; color: #dfe4ea; }
+    .broadcast-img { width: 100%; border-radius: 8px; margin-top: 10px; display: none; }
     .page-header { display: flex; align-items: center; gap: 15px; margin-bottom: 1.5rem; }
     .back-btn { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; transition: transform 0.2s; }
     .back-btn:hover { transform: translateX(-4px); }
@@ -137,35 +91,22 @@
        5. DYNAMIC FOLDERS & LISTS
        ========================================= */
     .folder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
-    .folder-card { 
-      background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; 
-      padding: 1.5rem 1rem; text-align: center; cursor: pointer; transition: all 0.3s ease; 
-    }
+    .folder-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 1rem; text-align: center; cursor: pointer; transition: all 0.3s ease; }
     .folder-card:hover { transform: translateY(-3px); border-color: var(--neon-cyan); background: var(--bg-card); }
     .folder-card:active { transform: scale(0.95); }
     .folder-icon { font-size: 2.2rem; margin-bottom: 0.5rem; }
     .folder-name { font-size: 0.9rem; font-weight: 700; color: white; }
     
     .search-wrapper { margin-bottom: 1rem; }
-    .search-input { 
-      width: 100%; padding: 0.9rem 1.2rem; border-radius: 25px; border: 1px solid var(--border); 
-      background: var(--bg-card); color: white; outline: none; font-size: 0.95rem; transition: all 0.3s ease; 
-    }
+    .search-input { width: 100%; padding: 0.9rem 1.2rem; border-radius: 25px; border: 1px solid var(--border); background: var(--bg-card); color: white; outline: none; font-size: 0.95rem; transition: all 0.3s ease; }
     .search-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 10px rgba(0, 210, 255, 0.2); }
     
     .pill-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; scroll-behavior: smooth; }
-    .pill { 
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); 
-      padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; 
-      cursor: pointer; transition: all 0.2s ease; 
-    }
+    .pill { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.85rem; white-space: nowrap; cursor: pointer; transition: all 0.2s ease; }
     .pill:hover { border-color: var(--neon-cyan); }
     .pill.active { background: white; color: black; border-color: white; font-weight: 600; transform: scale(1.05); }
     
-    .list-card { 
-      background: white; border-radius: 16px; padding: 10px; display: flex; align-items: center; 
-      gap: 15px; margin-bottom: 12px; color: #111; cursor: pointer; transition: all 0.3s ease; 
-    }
+    .list-card { background: white; border-radius: 16px; padding: 10px; display: flex; align-items: center; gap: 15px; margin-bottom: 12px; color: #111; cursor: pointer; transition: all 0.3s ease; }
     .list-card:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,255,255,0.1); }
     .list-cover { width: 55px; height: 75px; border-radius: 8px; object-fit: cover; background: #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
     .list-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -174,12 +115,9 @@
     .list-action { padding: 0 10px; color: #aaa; font-size: 1.2rem; font-weight: bold; background: none; border: none; transition: transform 0.2s; }
     .list-card:hover .list-action { transform: translateX(3px); color: var(--neon-purple); }
     
+    /* Pagination */
     .pagination { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 1.5rem; padding-bottom: 1rem; }
-    .page-btn { 
-      background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-main); 
-      width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; 
-      font-weight: 600; transition: all 0.2s; 
-    }
+    .page-btn { background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-main); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.2s; }
     .page-btn:hover:not(:disabled) { border-color: var(--neon-cyan); color: var(--neon-cyan); }
     .page-btn.active { background: #6c5ce7; border-color: #6c5ce7; color: white; transform: scale(1.1); }
     .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -188,32 +126,18 @@
     /* =========================================
        6. FULL HEIGHT PDF READER
        ========================================= */
-    #view-reader { 
-      display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
-      background: var(--bg-dark); z-index: 500; flex-direction: column; 
-      animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-    }
+    #view-reader { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-dark); z-index: 500; flex-direction: column; animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
     #pdf-iframe { width: 100%; height: calc(100vh - 65px); border: none; background: white; display: block; }
 
     /* =========================================
        7. FORMS, MODALS & BUTTONS
        ========================================= */
-    .btn-gradient { 
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); color: white; 
-      border: none; padding: 0.9rem; border-radius: 8px; font-weight: 700; font-size: 1rem; 
-      width: 100%; cursor: pointer; transition: all 0.3s ease; 
-    }
+    .btn-gradient { background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple)); color: white; border: none; padding: 0.9rem; border-radius: 8px; font-weight: 700; font-size: 1rem; width: 100%; cursor: pointer; transition: all 0.3s ease; }
     .btn-gradient:hover { box-shadow: 0 4px 15px rgba(155, 81, 224, 0.4); transform: translateY(-1px); }
-    
     select.form-input { width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: white; outline: none; margin-bottom: 10px; font-size: 0.9rem; transition: border-color 0.3s; }
     select.form-input:focus { border-color: var(--neon-cyan); }
     
-    .modal-overlay { 
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
-      background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); 
-      display: flex; justify-content: center; align-items: center; 
-      z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 1rem; 
-    }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 1rem; }
     .modal-overlay.active { opacity: 1; pointer-events: all; }
     .modal-overlay.active .modal { animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
     
@@ -224,21 +148,11 @@
     
     .form-group { margin-bottom: 1rem; }
     .form-group label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
-    .form-group input, .form-group textarea { 
-      width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); 
-      background: var(--bg-elevated); color: white; outline: none; font-family: inherit; resize: vertical; transition: all 0.3s;
-    }
+    .form-group input, .form-group textarea { width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: white; outline: none; font-family: inherit; resize: vertical; transition: all 0.3s; }
     .form-group input:focus, .form-group textarea:focus { border-color: var(--neon-cyan); box-shadow: 0 0 8px rgba(0,210,255,0.1); }
     
-    .auth-toggle { 
-      text-align: center; margin-top: 1.2rem; font-size: 0.9rem; color: var(--text-muted); 
-      background: rgba(255, 255, 255, 0.03); padding: 12px; border-radius: 8px; border: 1px dashed var(--border);
-    }
-    .auth-toggle span { 
-      color: var(--neon-cyan); cursor: pointer; font-weight: bold; padding: 4px 10px; 
-      background: rgba(0, 210, 255, 0.1); border-radius: 6px; margin-left: 5px; transition: all 0.2s;
-      display: inline-block; border: 1px solid transparent;
-    }
+    .auth-toggle { text-align: center; margin-top: 1.2rem; font-size: 0.9rem; color: var(--text-muted); background: rgba(255, 255, 255, 0.03); padding: 12px; border-radius: 8px; border: 1px dashed var(--border); }
+    .auth-toggle span { color: var(--neon-cyan); cursor: pointer; font-weight: bold; padding: 4px 10px; background: rgba(0, 210, 255, 0.1); border-radius: 6px; margin-left: 5px; transition: all 0.2s; display: inline-block; border: 1px solid transparent; }
     .auth-toggle span:hover { background: var(--neon-cyan); color: #000; border-color: var(--neon-cyan); transform: scale(1.05); }
 
     /* =========================================
@@ -247,7 +161,7 @@
     .msg-img-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .msg-img-grid img { max-width: 100%; max-height: 250px; border-radius: 8px; border: 1px solid var(--border); object-fit: cover; }
     
-    .req-card { background: var(--bg-card); border-left: 4px solid var(--box-orange); padding: 1rem; border-radius: 8px; margin-bottom: 10px; }
+    .req-card { background: var(--bg-card); border-left: 4px solid var(--box-orange); padding: 1rem; border-radius: 8px; margin-bottom: 10px; position: relative; }
     .thread-reply { padding: 12px; margin-top: 12px; border-radius: 0 8px 8px 0; font-size: 0.85rem; }
     .thread-admin { border-left: 4px solid var(--neon-cyan); background: var(--bg-elevated); }
     .thread-user { border-left: 4px solid var(--text-muted); background: var(--bg-dark); }
@@ -256,11 +170,7 @@
     .msg-time { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px; }
     .msg-text { font-size: 0.95rem; line-height: 1.4; }
 
-    /* Used for inline Edit Buttons on messages */
-    .cmd-edit-btn { 
-        background: transparent; border: 1px solid var(--border); color: var(--text-muted); 
-        padding: 2px 10px; border-radius: 4px; font-size: 0.7rem; cursor: pointer; transition: all 0.2s; 
-    }
+    .cmd-edit-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 2px 10px; border-radius: 4px; font-size: 0.7rem; cursor: pointer; transition: all 0.2s; }
     .cmd-edit-btn:hover { color: white; border-color: white; }
 
     /* =========================================
@@ -289,6 +199,7 @@
     .admin-del-btn { background: var(--box-red); color: white; border: none; border-radius: 4px; padding: 4px 8px; font-size: 0.7rem; cursor: pointer; font-weight: bold;}
 
     .usr-card { background: var(--bg-card); border: 1.5px solid var(--box-red); border-radius: 16px; padding: 1rem; margin-bottom: 1rem; position: relative; transition: all 0.3s; }
+    .usr-card:hover { box-shadow: 0 4px 12px rgba(255, 71, 87, 0.15); }
     .usr-name { color: var(--box-red); font-size: 1.2rem; font-weight: bold; margin-bottom: 2px; }
     .usr-seen { position: absolute; top: 1rem; right: 1rem; background: #2f3542; color: #a4b0be; font-size: 0.7rem; padding: 3px 8px; border-radius: 4px; }
     .usr-status { font-size: 0.75rem; color: #747d8c; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
@@ -360,41 +271,25 @@
 
     <!-- FOLDER NAVIGATION -->
     <div id="view-categories" class="view-section">
-      <div class="page-header">
-        <button class="back-btn" onclick="switchView('view-dashboard')">❮</button>
-        <div class="page-title">Select Category</div>
-      </div>
+      <div class="page-header"><button class="back-btn" onclick="switchView('view-dashboard')">❮</button><div class="page-title">Select Category</div></div>
       <div class="folder-grid" id="dynamic-category-grid"></div>
     </div>
     <div id="view-subjects" class="view-section">
-      <div class="page-header">
-        <button class="back-btn" onclick="switchView('view-categories')">❮</button>
-        <div class="page-title" id="subject-header-title">Subjects</div>
-      </div>
+      <div class="page-header"><button class="back-btn" onclick="switchView('view-categories')">❮</button><div class="page-title" id="subject-header-title">Subjects</div></div>
       <div class="folder-grid" id="dynamic-subject-grid"></div>
     </div>
     <div id="view-vault-folder" class="view-section">
-      <div class="page-header">
-        <button class="back-btn" onclick="switchView('view-subjects')">❮</button>
-        <div class="page-title" id="vault-header-title">Folder</div>
-      </div>
-      <div class="search-wrapper">
-        <input type="text" id="search-input-folder" class="search-input" placeholder="🔍 Search in this folder..." oninput="filterFolderBooks()">
-      </div>
+      <div class="page-header"><button class="back-btn" onclick="switchView('view-subjects')">❮</button><div class="page-title" id="vault-header-title">Folder</div></div>
+      <div class="search-wrapper"><input type="text" id="search-input-folder" class="search-input" placeholder="🔍 Search in this folder..." oninput="filterFolderBooks()"></div>
       <div class="pill-container" id="tag-container"></div>
       <div id="folder-book-list"></div>
     </div>
 
     <!-- WANTED BOARD (SUPPORTS MULTIPLE IMAGES) -->
     <div id="view-wanted" class="view-section">
-      <div class="page-header">
-        <button class="back-btn" onclick="switchView('view-dashboard')">❮</button>
-        <div class="page-title">Wanted Board</div>
-      </div>
+      <div class="page-header"><button class="back-btn" onclick="switchView('view-dashboard')">❮</button><div class="page-title">Wanted Board</div></div>
       <form class="wanted-form" onsubmit="handleRequestSubmit(event)" style="background: var(--bg-card); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 2rem;">
-        <div class="form-group">
-            <textarea id="req-title-input" placeholder="Describe the Book, Notes, or Formula Sheet you need..." required rows="3" style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: white; resize: none; margin-bottom: 10px;"></textarea>
-        </div>
+        <div class="form-group"><textarea id="req-title-input" placeholder="Describe the Book, Notes, or Formula Sheet you need..." required rows="3" style="width: 100%; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-elevated); color: white; resize: none; margin-bottom: 10px;"></textarea></div>
         <div class="form-group">
             <label style="font-size: 0.75rem; color: var(--text-muted);">Attach Reference Images (Multiple Allowed)</label>
             <input type="file" id="req-img-file" accept="image/*" multiple style="background: var(--bg-elevated); padding: 0.6rem; color: white; width: 100%; border: 1px solid var(--border); border-radius: 8px;">
@@ -432,9 +327,7 @@
       <button class="close-btn" onclick="closeModal('inbox-modal')">&times;</button>
       <h2 style="background: none; -webkit-text-fill-color: var(--box-blue); color: var(--box-blue);">INBOX</h2>
       <button class="btn-gradient" style="margin-bottom: 15px;" onclick="openModal('inbox-reply-modal'); closeModal('inbox-modal');">💬 SEND MESSAGE TO ADMIN</button>
-      <div id="inbox-list" style="overflow-y: auto; flex: 1; padding-right: 5px;">
-          <div style="text-align: center; color: var(--text-muted);">No new messages.</div>
-      </div>
+      <div id="inbox-list" style="overflow-y: auto; flex: 1; padding-right: 5px;"><div style="text-align: center; color: var(--text-muted);">No new messages.</div></div>
     </div>
   </div>
 
@@ -445,10 +338,7 @@
       <h2 style="color: var(--box-blue);">EDIT MESSAGE</h2>
       <form onsubmit="saveEditInboxMsg(event)">
         <input type="hidden" id="edit-inbox-id">
-        <div class="form-group">
-            <label>Message</label>
-            <textarea id="edit-inbox-text" rows="4" required></textarea>
-        </div>
+        <div class="form-group"><label>Message</label><textarea id="edit-inbox-text" rows="4" required></textarea></div>
         <button type="submit" class="btn-gradient">SAVE CHANGES</button>
       </form>
     </div>
@@ -460,14 +350,8 @@
       <button class="close-btn" onclick="closeModal('inbox-reply-modal')">&times;</button>
       <h2 style="color: var(--neon-cyan); background: none; -webkit-text-fill-color: var(--neon-cyan);">REPLY TO ADMIN</h2>
       <form onsubmit="handleUserInboxReply(event)">
-        <div class="form-group">
-            <label>Message</label>
-            <textarea id="inbox-reply-text" rows="4" placeholder="Type your message here..." required></textarea>
-        </div>
-        <div class="form-group">
-            <label>Attach Images (Optional)</label>
-            <input type="file" id="inbox-reply-img" accept="image/*" multiple style="background: var(--bg-elevated); padding: 0.6rem; color: white; width: 100%; border: 1px solid var(--border); border-radius: 8px;">
-        </div>
+        <div class="form-group"><label>Message</label><textarea id="inbox-reply-text" rows="4" placeholder="Type your message here..." required></textarea></div>
+        <div class="form-group"><label>Attach Images (Optional)</label><input type="file" id="inbox-reply-img" accept="image/*" multiple style="background: var(--bg-elevated); padding: 0.6rem; color: white; width: 100%; border: 1px solid var(--border); border-radius: 8px;"></div>
         <button type="submit" class="btn-gradient">SEND MESSAGE</button>
       </form>
     </div>
@@ -559,10 +443,7 @@
       <h2 style="color: var(--box-orange);">EDIT REQUEST</h2>
       <form onsubmit="saveEditRequest(event)">
         <input type="hidden" id="edit-req-id">
-        <div class="form-group">
-            <label>Description</label>
-            <textarea id="edit-req-text" rows="4" required></textarea>
-        </div>
+        <div class="form-group"><label>Message</label><textarea id="edit-req-text" rows="4" required></textarea></div>
         <button type="submit" class="btn-gradient">SAVE CHANGES</button>
       </form>
     </div>
@@ -575,18 +456,9 @@
       <h2 style="color: var(--neon-cyan); background: none; -webkit-text-fill-color: var(--neon-cyan);">SEND REPLY</h2>
       <form onsubmit="handleThreadReply(event)">
         <input type="hidden" id="reply-req-id">
-        <div class="form-group">
-            <label>Message / Answer</label>
-            <textarea id="reply-text" rows="3" placeholder="Type your reply here..." required></textarea>
-        </div>
-        <div class="form-group">
-            <label>Link (Optional)</label>
-            <input type="url" id="reply-link" placeholder="https://drive.google.com/...">
-        </div>
-        <div class="form-group">
-            <label>Attach Images (Multiple Allowed)</label>
-            <input type="file" id="reply-img-file" accept="image/*" multiple style="background: var(--bg-elevated); padding: 0.6rem; color: white; width: 100%; border: 1px solid var(--border); border-radius: 8px;">
-        </div>
+        <div class="form-group"><label>Message / Answer</label><textarea id="reply-text" rows="3" placeholder="Type your reply here..." required></textarea></div>
+        <div class="form-group"><label>Link (Optional)</label><input type="url" id="reply-link" placeholder="https://drive.google.com/..."></div>
+        <div class="form-group"><label>Attach Images (Multiple Allowed)</label><input type="file" id="reply-img-file" accept="image/*" multiple style="background: var(--bg-elevated); padding: 0.6rem; color: white; width: 100%; border: 1px solid var(--border); border-radius: 8px;"></div>
         <button type="submit" class="btn-gradient">POST REPLY</button>
       </form>
     </div>
@@ -600,10 +472,7 @@
       <form onsubmit="saveEditThreadReply(event)">
         <input type="hidden" id="edit-reply-req-id">
         <input type="hidden" id="edit-reply-id">
-        <div class="form-group">
-            <label>Message</label>
-            <textarea id="edit-reply-text" rows="4" required></textarea>
-        </div>
+        <div class="form-group"><label>Message</label><textarea id="edit-reply-text" rows="4" required></textarea></div>
         <button type="submit" class="btn-gradient">SAVE CHANGES</button>
       </form>
     </div>
@@ -690,7 +559,7 @@
     let isAdmin = false;
     let allBooks = []; 
     let allMessages = [];
-    let allRequestsData = []; // Used to easily grab request text for Editing
+    let allRequestsData = [];
     let selectedBookForDownload = null;
     let appFolders = { categories: [], subjects: [] };
     
@@ -699,7 +568,7 @@
     let allBooksFiltered = []; let currentPage = 1; const booksPerPage = 30;
     
     let adminUsersUnsubscribe = null; 
-    let lastSeenInbox = parseInt(localStorage.getItem('retro_inbox_seen')) || 0; // The true fix for the notification bug!
+    let lastSeenInbox = parseInt(localStorage.getItem('retro_inbox_seen')) || 0;
 
     // =========================================
     // 2. STARTUP & LIVE PRESENCE
@@ -737,7 +606,6 @@
         const box = document.getElementById('broadcast-box'); const grid = document.getElementById('broadcast-img-grid');
         if(doc.exists && doc.data().active && doc.data().text.trim() !== '') {
           document.getElementById('broadcast-text').innerHTML = doc.data().text.replace(/\n/g, '<br>'); 
-          
           let imgHtml = '';
           if(doc.data().imageUrl) imgHtml += `<img src="${doc.data().imageUrl}">`;
           if(doc.data().images) doc.data().images.forEach(url => imgHtml += `<img src="${url}">`);
@@ -748,20 +616,18 @@
 
       // Inbox Messages
       db.collection('messages').orderBy('timestamp', 'desc').onSnapshot(snapshot => {
-        allMessages = []; 
-        snapshot.forEach(doc => { allMessages.push({ id: doc.id, ...doc.data() }); }); 
-        renderInbox();
-        if(isAdmin) renderAdminInbox();
+        allMessages = []; snapshot.forEach(doc => { allMessages.push({ id: doc.id, ...doc.data() }); }); 
+        renderInbox(); if(isAdmin) renderAdminInbox();
       });
       
-      // Wanted Board (With Edit Support)
+      // Wanted Board
       db.collection('requests').onSnapshot(snapshot => {
         const reqList = document.getElementById('request-list'); reqList.innerHTML = '';
         if(snapshot.empty) { reqList.innerHTML = `<div style="text-align:center; color:var(--text-muted);">No pending requests.</div>`; return; }
         
         let reqs = []; snapshot.forEach(doc => { reqs.push({ id: doc.id, ...doc.data() }); });
         reqs.sort((a, b) => b.timestamp - a.timestamp);
-        allRequestsData = reqs; // Save to memory for easy editing
+        allRequestsData = reqs; 
 
         reqs.forEach(req => { 
             let userImgs = '';
@@ -770,7 +636,6 @@
             let userImgHtml = userImgs ? `<div class="msg-img-grid">${userImgs}</div>` : '';
             
             let threadHtml = '';
-            
             if (req.replyText || req.replyImage || req.replyLink) {
                 let rImg = req.replyImage ? `<img src="${req.replyImage}">` : '';
                 let rLink = req.replyLink ? `<a href="${req.replyLink}" target="_blank" style="color:var(--neon-cyan); display:block; margin-top:8px; font-weight:bold;">🔗 Click to Open Link</a>` : '';
@@ -785,7 +650,6 @@
                     let rStyle = r.isAdmin ? `thread-admin` : `thread-user`;
                     let rHeader = r.isAdmin ? `ADMIN:` : `USER ${r.sender}:`;
                     let rColor = r.isAdmin ? `var(--neon-cyan)` : `var(--box-orange)`;
-                    
                     let isReplyOwner = (currentUser && currentUser.id === r.sender) || (isAdmin && r.isAdmin);
                     let editReplyBtn = isReplyOwner ? `<button class="cmd-edit-btn" style="float:right;" onclick="openEditThreadReply('${req.id}', '${r.replyId}')">EDIT</button>` : '';
 
@@ -799,18 +663,10 @@
                 });
             }
 
-            let actionBtns = '';
-            let isOwner = currentUser && currentUser.id === req.userId;
-            
-            if (isAdmin || isOwner) {
-                actionBtns += `<button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem; width:auto; margin-top:10px; margin-right:10px;" onclick="openReplyModal('${req.id}')">REPLY</button>`;
-            }
-            if (isOwner) {
-                 actionBtns += `<button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem; width:auto; margin-top:10px; margin-right:10px; background:var(--box-orange);" onclick="openEditRequest('${req.id}')">EDIT</button>`;
-            }
-            if (isAdmin) {
-                actionBtns += `<button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem; width:auto; margin-top:10px; background:var(--box-red);" onclick="deleteRequest('${req.id}')">DELETE</button>`;
-            }
+            let actionBtns = ''; let isOwner = currentUser && currentUser.id === req.userId;
+            if (isAdmin || isOwner) actionBtns += `<button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem; width:auto; margin-top:10px; margin-right:10px;" onclick="openReplyModal('${req.id}')">REPLY</button>`;
+            if (isOwner) actionBtns += `<button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem; width:auto; margin-top:10px; margin-right:10px; background:var(--box-orange);" onclick="openEditRequest('${req.id}')">EDIT</button>`;
+            if (isAdmin) actionBtns += `<button class="btn-gradient" style="padding:6px 12px; font-size:0.75rem; width:auto; margin-top:10px; background:var(--box-red);" onclick="deleteRequest('${req.id}')">DELETE</button>`;
 
             reqList.innerHTML += `
             <div class="req-card">
@@ -933,9 +789,7 @@
     function initiateRead(bookId) { 
         if (!currentUser) { alert("❌ Guests cannot view files. Please Login."); openAuth(); return; } 
         selectedBookForDownload = allBooks.find(b => b.id === bookId); 
-        if(selectedBookForDownload) { 
-            document.getElementById('download-title').innerText = selectedBookForDownload.title; document.getElementById('download-code-input').value = ''; openModal('download-modal'); 
-        } 
+        if(selectedBookForDownload) { document.getElementById('download-title').innerText = selectedBookForDownload.title; document.getElementById('download-code-input').value = ''; openModal('download-modal'); } 
     }
     function verifyDownloadCode() { 
         const input = document.getElementById('download-code-input').value.trim(); 
@@ -959,53 +813,34 @@
     // 7. TWO-WAY INBOX SYSTEM & EDITING
     // =========================================
     function openInbox() { 
-        lastSeenInbox = Date.now();
-        localStorage.setItem('retro_inbox_seen', lastSeenInbox.toString());
-        document.getElementById('inbox-badge').style.display = 'none'; 
-        openModal('inbox-modal'); 
-        renderInbox(); 
+        lastSeenInbox = Date.now(); localStorage.setItem('retro_inbox_seen', lastSeenInbox.toString());
+        document.getElementById('inbox-badge').style.display = 'none'; openModal('inbox-modal'); renderInbox(); 
     }
     
     function renderInbox() {
       const inboxList = document.getElementById('inbox-list'); inboxList.innerHTML = ''; let unreadCount = 0;
-      
-      const myMsgs = allMessages.filter(m => 
-          m.target === 'all' || 
-          (currentUser && m.target === currentUser.id) || 
-          (currentUser && m.sender === currentUser.id)
-      );
+      const myMsgs = allMessages.filter(m => m.target === 'all' || (currentUser && m.target === currentUser.id) || (currentUser && m.sender === currentUser.id));
 
       myMsgs.forEach(msg => {
-          // Determine if it is unread (Sent by someone else, and newer than our last seen time)
-          if (msg.timestamp > lastSeenInbox && msg.sender !== (currentUser ? currentUser.id : '')) {
-              unreadCount++;
-          }
+          if (msg.timestamp > lastSeenInbox && msg.sender !== (currentUser ? currentUser.id : '')) unreadCount++;
 
-          const dateStr = new Date(msg.timestamp).toLocaleString(); 
-          let imgs = '';
-          if(msg.imageUrl) imgs += `<img src="${msg.imageUrl}">`;
-          if(msg.images) msg.images.forEach(url => imgs += `<img src="${url}">`);
+          const dateStr = new Date(msg.timestamp).toLocaleString(); let imgs = '';
+          if(msg.imageUrl) imgs += `<img src="${msg.imageUrl}">`; if(msg.images) msg.images.forEach(url => imgs += `<img src="${url}">`);
           let imgHtml = imgs ? `<div class="msg-img-grid">${imgs}</div>` : '';
           
           const isMine = (currentUser && msg.sender === currentUser.id);
           const alignStyle = isMine ? 'border-left: 4px solid var(--text-muted); background: var(--bg-dark);' : 'border-left: 4px solid var(--box-blue);';
           const titleColor = isMine ? 'var(--text-muted)' : 'var(--neon-cyan)';
           const title = isMine ? 'You Sent:' : (msg.sender === 'admin' ? 'Admin:' : 'System:');
-          
           let editBtn = isMine ? `<button class="cmd-edit-btn" style="float:right;" onclick="openEditInboxMsg('${msg.id}')">EDIT</button>` : '';
 
           inboxList.innerHTML += `
           <div class="msg-card" style="${alignStyle}">
               <div style="font-weight:bold; color:${titleColor}; font-size:0.8rem; margin-bottom:4px;">${title} ${editBtn}</div>
-              <div class="msg-time">${dateStr}</div>
-              <div class="msg-text">${msg.text.replace(/\n/g, '<br>')}</div>
-              ${imgHtml}
+              <div class="msg-time">${dateStr}</div><div class="msg-text">${msg.text.replace(/\n/g, '<br>')}</div>${imgHtml}
           </div>`;
       });
-      
-      if(unreadCount === 0) document.getElementById('inbox-badge').style.display = 'none'; 
-      else document.getElementById('inbox-badge').style.display = 'inline-block'; 
-      
+      if(unreadCount === 0) document.getElementById('inbox-badge').style.display = 'none'; else document.getElementById('inbox-badge').style.display = 'inline-block'; 
       if(myMsgs.length === 0) inboxList.innerHTML = `<div style="text-align: center; color: var(--text-muted); margin-top:20px;">No messages.</div>`;
     }
 
@@ -1013,25 +848,20 @@
       e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.innerText = "SENDING..."; btn.disabled = true;
       try {
         if(!currentUser) throw new Error("Must be logged in.");
-        const text = document.getElementById('inbox-reply-text').value.trim();
-        let imgUrls = await uploadMultipleToImgbb('inbox-reply-img');
-        
+        const text = document.getElementById('inbox-reply-text').value.trim(); let imgUrls = await uploadMultipleToImgbb('inbox-reply-img');
         await db.collection('messages').add({ sender: currentUser.id, target: 'admin', text: text, images: imgUrls, timestamp: Date.now() });
         alert("✅ Message Sent to Admin!"); closeModal('inbox-reply-modal'); e.target.reset();
       } catch(e) { alert("Error: " + e.message); } finally { btn.innerText = "SEND MESSAGE"; btn.disabled = false; }
     }
 
-    // Admin List
     function renderAdminInbox() {
         const list = document.getElementById('admin-inbox-list'); list.innerHTML = '';
         const userMsgs = allMessages.filter(m => m.target === 'admin');
         if(userMsgs.length === 0) { list.innerHTML = `<div style="color:var(--text-muted);">No messages from users.</div>`; return; }
-
         userMsgs.forEach(msg => {
             const dateStr = new Date(msg.timestamp).toLocaleString(); let imgs = '';
             if(msg.imageUrl) imgs += `<img src="${msg.imageUrl}">`; if(msg.images) msg.images.forEach(url => imgs += `<img src="${url}">`);
             let imgHtml = imgs ? `<div class="msg-img-grid">${imgs}</div>` : '';
-            
             list.innerHTML += `
             <div class="msg-card" style="border-left: 4px solid var(--box-green); background: var(--bg-dark);">
                 <div style="display:flex; justify-content:space-between; margin-bottom:5px;">
@@ -1043,7 +873,6 @@
         });
     }
 
-    // Inbox Message Editing
     function openEditInboxMsg(msgId) {
         const msg = allMessages.find(m => m.id === msgId);
         document.getElementById('edit-inbox-id').value = msg.id;
@@ -1052,11 +881,13 @@
     }
 
     async function saveEditInboxMsg(e) {
-        e.preventDefault();
-        const msgId = document.getElementById('edit-inbox-id').value;
-        const newText = document.getElementById('edit-inbox-text').value.trim();
-        await db.collection('messages').doc(msgId).update({ text: newText });
-        closeModal('edit-inbox-modal');
+        e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.innerText = "SAVING..."; btn.disabled = true;
+        try {
+            const msgId = document.getElementById('edit-inbox-id').value;
+            const newText = document.getElementById('edit-inbox-text').value.trim();
+            await db.collection('messages').doc(msgId).update({ text: newText });
+            closeModal('edit-inbox-modal');
+        } catch(err) { alert(err.message); } finally { btn.innerText = "SAVE CHANGES"; btn.disabled = false; }
     }
 
     // =========================================
@@ -1066,32 +897,21 @@
         e.preventDefault(); 
         if(!currentUser) { alert("❌ Login required."); openAuth(); return; } 
         const submitBtn = e.target.querySelector('button[type="submit"]'); submitBtn.innerText = "POSTING..."; submitBtn.disabled = true;
-
         try {
             let imgUrls = await uploadMultipleToImgbb('req-img-file');
-            await db.collection('requests').add({ 
-                title: document.getElementById('req-title-input').value.trim(), 
-                userId: currentUser.id, images: imgUrls, replies: [], timestamp: Date.now() 
-            });
+            await db.collection('requests').add({ title: document.getElementById('req-title-input').value.trim(), userId: currentUser.id, images: imgUrls, replies: [], timestamp: Date.now() });
             alert("✅ Request Posted!"); e.target.reset(); 
         } catch(err) { alert("❌ Request Failed: " + err.message); } finally { submitBtn.innerText = "POST REQUEST"; submitBtn.disabled = false; }
     }
 
-    // Reply Logic
-    function openReplyModal(reqId) {
-        document.getElementById('reply-req-id').value = reqId; openModal('reply-modal');
-    }
+    function openReplyModal(reqId) { document.getElementById('reply-req-id').value = reqId; openModal('reply-modal'); }
 
     async function handleThreadReply(e) {
         e.preventDefault(); const submitBtn = e.target.querySelector('button[type="submit"]'); submitBtn.innerText = "SENDING..."; submitBtn.disabled = true;
         try {
             const reqId = document.getElementById('reply-req-id').value; const text = document.getElementById('reply-text').value.trim();
             const link = document.getElementById('reply-link').value.trim(); let imgUrls = await uploadMultipleToImgbb('reply-img-file');
-
-            const replyObj = {
-                replyId: Date.now().toString() + Math.random().toString(36).substr(2, 5), // Generate unique ID for edits
-                sender: currentUser.id, isAdmin: isAdmin, text: text, link: link, images: imgUrls, timestamp: Date.now()
-            };
+            const replyObj = { replyId: Date.now().toString() + Math.random().toString(36).substr(2, 5), sender: currentUser.id, isAdmin: isAdmin, text: text, link: link, images: imgUrls, timestamp: Date.now() };
             await db.collection('requests').doc(reqId).update({ replies: firebase.firestore.FieldValue.arrayUnion(replyObj) });
             alert("✅ Reply Sent!"); closeModal('reply-modal'); e.target.reset();
         } catch(err) { alert("❌ Reply Failed: " + err.message); } finally { submitBtn.innerText = "POST REPLY"; submitBtn.disabled = false; }
@@ -1099,7 +919,6 @@
 
     function deleteRequest(reqId) { if(confirm("Are you sure you want to delete this user's entire request thread?")) { db.collection('requests').doc(reqId).delete(); } }
 
-    // Edit Root Request
     function openEditRequest(reqId) {
         const req = allRequestsData.find(r => r.id === reqId);
         document.getElementById('edit-req-id').value = req.id;
@@ -1108,37 +927,30 @@
     }
     
     async function saveEditRequest(e) {
-        e.preventDefault();
-        const reqId = document.getElementById('edit-req-id').value;
-        const newText = document.getElementById('edit-req-text').value.trim();
-        await db.collection('requests').doc(reqId).update({ title: newText });
-        closeModal('edit-req-modal');
+        e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.innerText = "SAVING..."; btn.disabled = true;
+        try {
+            const reqId = document.getElementById('edit-req-id').value; const newText = document.getElementById('edit-req-text').value.trim();
+            await db.collection('requests').doc(reqId).update({ title: newText });
+            closeModal('edit-req-modal');
+        } catch(err) { alert(err.message); } finally { btn.innerText = "SAVE CHANGES"; btn.disabled = false; }
     }
 
-    // Edit Thread Reply
     function openEditThreadReply(reqId, replyId) {
-        const req = allRequestsData.find(r => r.id === reqId);
-        const reply = req.replies.find(r => r.replyId === replyId);
-        document.getElementById('edit-reply-req-id').value = reqId;
-        document.getElementById('edit-reply-id').value = replyId;
-        document.getElementById('edit-reply-text').value = reply.text;
-        openModal('edit-reply-modal');
+        const req = allRequestsData.find(r => r.id === reqId); const reply = req.replies.find(r => r.replyId === replyId);
+        document.getElementById('edit-reply-req-id').value = reqId; document.getElementById('edit-reply-id').value = replyId;
+        document.getElementById('edit-reply-text').value = reply.text; openModal('edit-reply-modal');
     }
 
     async function saveEditThreadReply(e) {
-        e.preventDefault();
-        const reqId = document.getElementById('edit-reply-req-id').value;
-        const replyId = document.getElementById('edit-reply-id').value;
-        const newText = document.getElementById('edit-reply-text').value.trim();
-        
-        const req = allRequestsData.find(r => r.id === reqId);
-        const updatedReplies = req.replies.map(r => {
-            if(r.replyId === replyId) { return { ...r, text: newText }; }
-            return r;
-        });
-
-        await db.collection('requests').doc(reqId).update({ replies: updatedReplies });
-        closeModal('edit-reply-modal');
+        e.preventDefault(); const btn = e.target.querySelector('button[type="submit"]'); btn.innerText = "SAVING..."; btn.disabled = true;
+        try {
+            const reqId = document.getElementById('edit-reply-req-id').value; const replyId = document.getElementById('edit-reply-id').value;
+            const newText = document.getElementById('edit-reply-text').value.trim();
+            const req = allRequestsData.find(r => r.id === reqId);
+            const updatedReplies = req.replies.map(r => { if(r.replyId === replyId) { return { ...r, text: newText }; } return r; });
+            await db.collection('requests').doc(reqId).update({ replies: updatedReplies });
+            closeModal('edit-reply-modal');
+        } catch(err) { alert(err.message); } finally { btn.innerText = "SAVE CHANGES"; btn.disabled = false; }
     }
 
     // =========================================
@@ -1148,10 +960,48 @@
         const code = document.getElementById('portal-code').value.trim(); closeModal('portal-modal'); 
         if (code === 'RETROAYUSH') { openModal('upload-modal'); } 
         else if (code === 'RETRO2026') { 
-            isAdmin = true; setupAdminLiveListener(); renderAdminBooksList(); renderAdminFolderLists();
-            loadData(); // Re-trigger renders to show admin-only buttons/inbox
-            openModal('admin-modal'); 
+            isAdmin = true; setupAdminLiveListener(); renderAdminBooksList(); renderAdminFolderLists(); loadData(); openModal('admin-modal'); 
         } else { alert("❌ Invalid Terminal Code."); } 
+    }
+
+    async function handleBookUpload(e) {
+      try {
+        if(e && e.preventDefault) e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]'); if(submitBtn) { submitBtn.innerText = "UPLOADING..."; submitBtn.disabled = true; }
+        
+        const coverUrlInput = document.getElementById('up-cover-url').value.trim();
+        let finalCoverUrl = await uploadSingleToImgbb('up-cover-file'); 
+        if (!finalCoverUrl && coverUrlInput) finalCoverUrl = coverUrlInput; 
+        if (!finalCoverUrl) throw new Error("Please provide a cover image URL or upload a file!");
+
+        const fileLink = document.getElementById('up-file-url').value.trim();
+        if (!fileLink) throw new Error("Please provide a Google Drive / Web URL for the PDF!");
+
+        await db.collection('books').add({ title: document.getElementById('up-title').value.trim(), author: document.getElementById('up-author').value.trim(), category: document.getElementById('up-category').value, subject: document.getElementById('up-subject').value, cover: finalCoverUrl, fileLink: fileLink, tags: document.getElementById('up-tags').value.trim(), secretCode: document.getElementById('up-secret').value.trim(), timestamp: Date.now() });
+        alert("✅ Uploaded to PDF Bank!"); if(e.target.reset) e.target.reset(); closeModal('upload-modal');
+        if(submitBtn) { submitBtn.innerText = "POST TO BANK"; submitBtn.disabled = false; }
+      } catch (error) { 
+        alert("❌ Upload Failed: " + error.message); 
+        const submitBtn = e.target.querySelector('button[type="submit"]'); if(submitBtn) { submitBtn.innerText = "POST TO BANK"; submitBtn.disabled = false; }
+      } 
+    }
+
+    async function saveEditedBook(e) {
+      try {
+        if(e && e.preventDefault) e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]'); if(submitBtn) { submitBtn.innerText = "UPDATING..."; submitBtn.disabled = true; }
+        
+        const bId = document.getElementById('edit-book-id').value; const originalCover = document.getElementById('edit-original-cover').value;
+        const coverUrlInput = document.getElementById('edit-cover-url').value.trim(); let finalCoverUrl = await uploadSingleToImgbb('edit-cover-file');
+        if (!finalCoverUrl) finalCoverUrl = coverUrlInput ? coverUrlInput : originalCover; 
+
+        await db.collection('books').doc(bId).update({ title: document.getElementById('edit-title').value.trim(), author: document.getElementById('edit-author').value.trim(), category: document.getElementById('edit-category').value, subject: document.getElementById('edit-subject').value, cover: finalCoverUrl, fileLink: document.getElementById('edit-file-url').value.trim(), tags: document.getElementById('edit-tags').value.trim(), secretCode: document.getElementById('edit-secret').value.trim() });
+        alert("✅ Book updated!"); closeModal('edit-book-modal');
+        if(submitBtn) { submitBtn.innerText = "UPDATE BOOK"; submitBtn.disabled = false; }
+      } catch(error) { 
+        alert("❌ Edit Failed: " + error.message); 
+        const submitBtn = e.target.querySelector('button[type="submit"]'); if(submitBtn) { submitBtn.innerText = "UPDATE BOOK"; submitBtn.disabled = false; }
+      } 
     }
 
     function renderAdminFolderLists() {
